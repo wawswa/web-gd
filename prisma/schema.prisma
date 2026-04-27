@@ -1,0 +1,61 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Product {
+  id       String @id @default(cuid())
+  sku      String @unique
+  nama     String
+  variant  String
+  kategori String
+  lokasi   String
+  stok     Int
+  min      Int
+  harga    Int
+  supplier String
+  updated  String
+}
+
+model InboundDoc {
+  id          String   @id @default(cuid())
+  ref         String   @unique
+  productSku  String?
+  productName String?
+  po          String?
+  supplier    String
+  items       Int
+  qty         Int
+  tanggal     String
+  status      String
+  penerima    String?
+}
+
+model OutboundDoc {
+  id          String   @id @default(cuid())
+  ref         String   @unique
+  productSku  String?
+  productName String?
+  tujuan      String
+  items       Int
+  qty         Int
+  tanggal     String
+  status      String
+  picker      String?
+}
+
+model User {
+  id        String  @id @default(cuid())
+  nama      String
+  inisial   String
+  email     String  @unique
+  password  String
+  role      String
+  lokasi    String
+  status    String
+  lastLogin String?
+}
